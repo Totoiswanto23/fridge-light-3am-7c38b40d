@@ -20,6 +20,9 @@ if (charCount < 1 || charCount > 160) {
 if (entry.includes("\n")) {
   throw new Error("Entry must be a single line");
 }
+if (entry.trim().length === 0) {
+  throw new Error("Entry must not be only white space");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
